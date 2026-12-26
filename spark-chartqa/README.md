@@ -2,6 +2,7 @@
 
 本目录包含一台 DGX Spark 上的受控实验。问题固定为从六根柱中选出最高的一组。输入图由程序生成，图中嵌入的标题可能与数据矛盾。实验评估同一个模型在不同标题、尺寸和图像预处理下的表现。中英文论文使用同一批中文输入和实验记录。
 
+- 中文双栏版（5 页）沿用英文版的 ICIP 版面，正文和图表使用中文，参考文献保留原题。[PDF](paper/ICIP-2026-zh/CV%20coursework.pdf) · [可编辑 Word](paper/ICIP-2026-zh/CV%20coursework.docx)
 - 英文版（5 页）使用 [IEEE ICIP 2026 官方 Word 模板](https://2026.ieeeicip.org/wp-content/uploads/sites/4/2025/11/WordTemplate.docx)，按[匿名审稿版格式](https://2026.ieeeicip.org/author-kit/)排版。[PDF](paper/ICIP-2026/CV%20coursework.pdf) · [可编辑 Word](paper/ICIP-2026/CV%20coursework.docx)
 - 中文版（7 页）沿用课程样稿格式。[PDF](paper/CV%20coursework.pdf) · [可编辑 Word](paper/CV%20coursework.docx)
 - [参考文献及原文链接](paper/references.md) · [实验环境和文件哈希](environment.json)
@@ -54,11 +55,11 @@ bash src/reproduce.sh rerun
 
 ## 论文和插图
 
-两版 Word 均包含四张原生表格。表 1 的答对数和表 3 的客户端耗时见 summary.csv，表 2 的配对差值见 paired.csv，表 4 的样式测试见 shift_summary.csv。服务端计时见 profile.csv。英文版采用 Letter 双栏排版，保留匿名标题区，不列作者或页码。英文 PDF 从 Word 导出，并按原位置嵌入较高分辨率的插图。
+各版 Word 均包含四张原生表格。表 1 的答对数和表 3 的客户端耗时见 summary.csv，表 2 的配对差值见 paired.csv，表 4 的样式测试见 shift_summary.csv。服务端计时见 profile.csv。中英文两份 5 页论文采用 Letter 双栏排版，保留匿名标题区，不列作者或页码。PDF 从 Word 导出，并按原位置嵌入较高分辨率的插图。
 
-英文版第 4.1 和 4.3 节进一步分析了 [predictions.csv](results/predictions.csv) 中的同图回答。比较 ST 和 SF 可以找到 10 张回答改变的小图。筛选 SF 和 SM 都与 answer 不同的行可得到 13 个错误仍然存在的样本，其中 12 行的 SZ 与 answer 相同。
+两份 5 页论文的第 4.1 和 4.3 节进一步分析了 [predictions.csv](results/predictions.csv) 中的同图回答。比较 ST 和 SF 可以找到 10 张回答改变的小图。筛选 SF 和 SM 都与 answer 不同的行可得到 13 个错误仍然存在的样本，其中 12 行的 SZ 与 answer 相同。
 
-中文版的插图复现脚本为 [paper_figures.py](src/paper_figures.py)。先从项目目录运行 python3 src/examples.py 取得样图，归档也附有样图。安装 ReportLab、Pillow 和 Arial 字体，运行 python3 src/paper_figures.py 即可在 rerun-figures 生成六幅矢量图。非 Windows 环境可将 FIGURE_FONT_DIR 设为含 arial.ttf、arialbd.ttf 的目录。
+7 页课程样稿版的插图复现脚本为 [paper_figures.py](src/paper_figures.py)。先从项目目录运行 python3 src/examples.py 取得样图，归档也附有样图。安装 ReportLab、Pillow 和 Arial 字体，运行 python3 src/paper_figures.py 即可在 rerun-figures 生成六幅矢量图。非 Windows 环境可将 FIGURE_FONT_DIR 设为含 arial.ttf、arialbd.ttf 的目录。
 
 ## 适用范围
 
