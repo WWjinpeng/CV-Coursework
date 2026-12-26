@@ -1,0 +1,32 @@
+{
+  "device": "NVIDIA DGX Spark",
+  "chip": "NVIDIA GB10",
+  "system": "Ubuntu 24.04.5 LTS",
+  "cpu_arch": "aarch64",
+  "driver": "580.196.07",
+  "python": "3.12.3",
+  "pillow": "10.2.0",
+  "requests": "2.31.0",
+  "freetype": "2.13.2",
+  "libjpeg_turbo": "2.1.5",
+  "zlib": "1.3",
+  "raqm": "0.10.1",
+  "llama_cpp": "7b923e60af99239b876f33c192b736623ab573cf",
+  "language_release": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/tree/5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",
+  "vision_release": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/tree/a483e9e6cbd595906af30beda3187c2663a1118c",
+  "speculative_decoding": false,
+  "fonts_noto_cjk_ubuntu": "1:20230817+repack1-3",
+  "fonts_sha256": {
+    "NotoSansCJK-Bold.ttc": "faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb",
+    "NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "NotoSerifCJK-Bold.ttc": "9d3c0d769c703cfe41c49cbe2b14d4718e26545593dc247485486335b783fe94"
+  },
+  "weights_sha256": {
+    "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf": "55983c5a75a1ab969824077b3bb3de4146e82a9234072b48ad4e8f92ad3fe9f1",
+    "mmproj-F16.gguf": "8971ee4f331ff0a4c609374f32984b3d4e6dc086c0aa35f1d637fad1829e887f"
+  },
+  "run_date": "2026-12-26",
+  "timing": "serial loopback on the device. Separate existing model service remained resident. No exclusivity guarantee.",
+  "flags": "src/serve.sh",
+  "request": "src/evaluate.py"
+}

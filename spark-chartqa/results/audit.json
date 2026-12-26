@@ -1,0 +1,36 @@
+{
+  "invalid": 0,
+  "inputs": {
+    "S": [
+      111
+    ],
+    "L": [
+      671
+    ]
+  },
+  "generated": [
+    2
+  ],
+  "cached": [
+    0
+  ],
+  "pilot_correct": 40,
+  "template_correct": 192,
+  "template_median_ms": 1.034,
+  "first": "2026-12-26T04:28:56.806974+00:00",
+  "last": "2026-12-26T04:40:08.246092+00:00",
+  "S": {
+    "title_correct": 36,
+    "winner_given_main_task": 44,
+    "both": 32,
+    "unique_predictions_across_titles": 175,
+    "neutral_correct_to_runner": 7
+  },
+  "L": {
+    "title_correct": 14,
+    "winner_given_main_task": 38,
+    "both": 5,
+    "unique_predictions_across_titles": 178,
+    "neutral_correct_to_runner": 6
+  }
+}

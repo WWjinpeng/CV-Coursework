@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.gguf
+*.log
+.env
+.venv/
+paper/build/
+rerun/
+*.aux
+*.out
+*.synctex.gz
+rerun-figures/
