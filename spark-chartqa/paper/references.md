@@ -1,6 +1,10 @@
 # 参考文献与原始链接
 
-条目顺序与论文一致。第 9 至 13 项为设备、模型权重与软件文档，其余为论文。
+下列条目按ICIP版和课程样稿版的引用顺序排列。第9至13项为设备、模型权重与软件文档，其余为论文。CVPR版按作者排序，编号对应关系如下。
+
+| CVPR版 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 本页 | 6 | 1 | 13 | 15 | 2 | 7 | 3 | 4 | 14 | 9 | 10 | 5 | 8 | 12 | 11 |
 
 1. CLEVELAND W S, McGILL R. Graphical perception: Theory, experimentation, and application to the development of graphical methods[J]. Journal of the American Statistical Association, 1984, 79(387): 531-554. [原文](https://doi.org/10.1080/01621459.1984.10478080)
 
