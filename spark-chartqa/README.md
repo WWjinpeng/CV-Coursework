@@ -1,8 +1,8 @@
 # DGX Spark 上中文柱状图问答的标题干扰与柱顶局部放大研究
 
-本目录包含一台 DGX Spark 上的受控实验。问题固定为从六根柱中选出最高的一组。输入图由程序生成，图中嵌入的标题可能与数据矛盾。实验评估同一个模型在不同标题、尺寸和图像预处理下的表现。中英文论文使用同一批中文输入和实验记录。
+本目录包含一台 DGX Spark 上的受控实验。问题固定为从六根柱中选出最高的一组。输入图由程序生成，图中嵌入的标题可能与数据矛盾。实验评估同一个模型在不同标题、尺寸和图像预处理下的表现。各版共用中文主实验记录，CVPR中文版另含96张新图上的两组实验。
 
-- CVPR中文版（5页）参照[CVPR 2026论文集版式](https://github.com/cvpr-org/author-kit/tree/CVPR2026-v1%28latex%29)排版，按作者排序，蓝色引用编号与文献末尾的页码可双向跳转。[PDF](paper/CVPR-2026-zh/CV%20coursework.pdf) · [可编辑Word](paper/CVPR-2026-zh/CV%20coursework.docx)
+- CVPR中文版（7页）参照[CVPR 2026论文集版式](https://github.com/cvpr-org/author-kit/tree/CVPR2026-v1%28latex%29)排版，按作者排序，蓝色引用编号与文献末尾的页码可双向跳转。[PDF](paper/CVPR-2026-zh/CV%20coursework.pdf) · [可编辑Word](paper/CVPR-2026-zh/CV%20coursework.docx)
 - ICIP中文版（5页）沿用英文版的版面，正文和图表使用中文，参考文献保留原题。[PDF](paper/ICIP-2026-zh/CV%20coursework.pdf) · [可编辑Word](paper/ICIP-2026-zh/CV%20coursework.docx)
 - 英文版（5 页）使用 [IEEE ICIP 2026 官方 Word 模板](https://2026.ieeeicip.org/wp-content/uploads/sites/4/2025/11/WordTemplate.docx)，按[匿名审稿版格式](https://2026.ieeeicip.org/author-kit/)排版。[PDF](paper/ICIP-2026/CV%20coursework.pdf) · [可编辑 Word](paper/ICIP-2026/CV%20coursework.docx)
 - 中文版（7 页）沿用课程样稿格式。[PDF](paper/CV%20coursework.pdf) · [可编辑 Word](paper/CV%20coursework.docx)
@@ -24,6 +24,22 @@
 | [校验摘要](results/audit.json) · [逐图重绘检查](results/image-checks.txt) | 样本数量、格式、匹配关系及同一软件环境下的 PNG 字节复现 |
 
 每个条件代号的首字母表示尺寸，S 为 320 × 224，L 为 960 × 672。第二个字母表示 N 中性标题、T 正确标题、F 误导标题、M 遮挡标题、L 去留白后统一拉伸、Z 柱顶局部放大。最后三种都从误导标题图出发。预处理读取原始分辨率的图像，在送入视觉模型前完成变换。SZ 无法恢复已经在低分辨率图像中丢失的信息。
+
+## CVPR中文版第5、6节的补充实验
+
+另用种子2712生成96张图，前两柱相差1、3个源像素的各48张。沿用主实验的模型、权重、视觉组件和解码设置。每张图有10个条件，共960次独立请求，另有4次预热。这里的代码都对应320×224像素输入，仅在补充实验内使用。
+
+- 表5中N、T、F、D分别表示中性标题和指向第一、第二、第三名的标题。RF与RD沿用F与D的图像，改问标题声称谁居首。排序看answer，复述看stated，两者都以target记录评分标准。
+- 表6中Z为遮挡标题后局部放大的基准，K在第74行添加16×16像素的同色色块。H沿用K的窗口，重采样前移除色块。R保留色块并改用每行至少32个高色差像素定位。Z和R最终输入逐图相同。图5与图6来自样本probe-g01-000，分别展示F、D和K、R在最后一次缩小前的图像。
+- [原始输出](results/probes.jsonl) · [逐图答案](results/probe_predictions.csv) · [表5、6的计数](results/probe_summary.csv) · [六组独立于主实验进行Holm校正的配对检验](results/probe_paired.csv) · [一致性核验](results/probe_audit.json) · [图例宽度测试](results/probe_width.csv) · [样图](results/probe_examples)
+- 宽度实验只运行定位程序，7种宽度共672次检查。one_pixel和count_32分别统计两条规则找对柱顶的图数。宽度达到32像素时两者都失效。补充问答不用于主实验时延估计。
+
+从归档输出离线重算统计可执行 `python3 src/analyze_probes.py --folder results`。在原绘图环境添加 `--images` 可重绘并核验960个输入哈希，同时生成宽度测试结果和样图。按下文第1至3步启动推理服务后，可在第二个终端单独重跑补充实验，使用新的输出目录。
+
+```bash
+python3 src/probes.py --out rerun-probes
+python3 src/analyze_probes.py --folder rerun-probes --images
+```
 
 ## 不运行模型，复核统计结果
 
@@ -56,9 +72,9 @@ bash src/reproduce.sh rerun
 
 ## 论文和插图
 
-各版Word均包含四张原生表格。表1的答对数和表3的客户端耗时见summary.csv，表2的配对差值见paired.csv，表4的样式测试见shift_summary.csv。服务端计时见profile.csv。5页版论文采用Letter双栏排版，不列作者或页脚页码。PDF从Word导出，并按原位置嵌入较高分辨率的插图。
+CVPR中文版包含六张Word原生表格，其他版本包含四张。表1的答对数和表3的客户端耗时见summary.csv，表2的配对差值见paired.csv，表4的样式测试见shift_summary.csv。服务端计时见profile.csv。CVPR版和ICIP版采用Letter双栏排版，不列作者或页脚页码。PDF从Word导出，并按原位置嵌入较高分辨率的插图。
 
-5页版论文的第4.1和4.3节进一步分析了[predictions.csv](results/predictions.csv)中的同图回答。比较ST和SF可以找到10张回答改变的小图。筛选SF和SM都与answer不同的行可得到13个错误仍然存在的样本，其中12行的SZ与answer相同。
+CVPR版和ICIP版的第4.1和4.3节进一步分析了[predictions.csv](results/predictions.csv)中的同图回答。比较ST和SF可以找到10张回答改变的小图。筛选SF和SM都与answer不同的行可得到13个错误仍然存在的样本，其中12行的SZ与answer相同。
 
 7 页课程样稿版的插图复现脚本为 [paper_figures.py](src/paper_figures.py)。先从项目目录运行 python3 src/examples.py 取得样图，归档也附有样图。安装 ReportLab、Pillow 和 Arial 字体，运行 python3 src/paper_figures.py 即可在 rerun-figures 生成六幅矢量图。非 Windows 环境可将 FIGURE_FONT_DIR 设为含 arial.ttf、arialbd.ttf 的目录。
 
